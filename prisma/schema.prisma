@@ -1,0 +1,100 @@
+generator client {
+  provider = "prisma-client"
+  output   = "../app/generated/prisma"
+}
+
+datasource db {
+  provider = "sqlite"
+}
+
+enum EventType {
+  WEDDING
+  RECEPTION
+  ENGAGEMENT
+  BIRTHDAY
+  CORPORATE
+  OTHER
+}
+
+enum TimeSlot {
+  MORNING
+  EVENING
+  FULL_DAY
+}
+
+enum BookingStatus {
+  PENDING
+  CONFIRMED
+  REJECTED
+  CANCELLED
+}
+
+enum Source {
+  WEBSITE
+  MANUAL
+}
+
+model Space {
+  id          String   @id @default(cuid())
+  slug        String   @unique
+  name        String
+  type        String // "INDOOR" | "OUTDOOR"
+  description String
+  capacity    Int
+  images      String // JSON string array
+  amenities   String // JSON string array
+  priceInfo   String // JSON: { MORNING: "...", EVENING: "...", FULL_DAY: "..." }
+  order       Int      @default(0)
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  bookings     BookingSpace[]
+  blockedSlots BlockedSlot[]
+}
+
+model BookingRequest {
+  id            String        @id @default(cuid())
+  referenceCode String        @unique
+  name          String
+  phone         String
+  email         String
+  eventType     EventType
+  eventDate     DateTime
+  timeSlot      TimeSlot
+  guestCount    Int
+  message       String?
+  status        BookingStatus @default(PENDING)
+  adminNotes    String?
+  source        Source        @default(WEBSITE)
+  createdAt     DateTime      @default(now())
+  updatedAt     DateTime      @updatedAt
+
+  spaces BookingSpace[]
+
+  @@index([eventDate])
+  @@index([status])
+}
+
+model BookingSpace {
+  id        String @id @default(cuid())
+  bookingId String
+  spaceId   String
+
+  booking BookingRequest @relation(fields: [bookingId], references: [id], onDelete: Cascade)
+  space   Space          @relation(fields: [spaceId], references: [id])
+
+  @@unique([bookingId, spaceId])
+}
+
+model BlockedSlot {
+  id        String   @id @default(cuid())
+  date      DateTime
+  timeSlot  TimeSlot
+  spaceId   String
+  reason    String?
+  createdAt DateTime @default(now())
+
+  space Space @relation(fields: [spaceId], references: [id])
+
+  @@index([date, spaceId])
+}
