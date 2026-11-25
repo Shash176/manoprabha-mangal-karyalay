@@ -12,7 +12,7 @@ function referenceCode() {
   for (let i = 0; i < 6; i++) {
     code += REF_ALPHABET[Math.floor(Math.random() * REF_ALPHABET.length)];
   }
-  return `SMH-${code}`;
+  return `MPMK-${code}`;
 }
 
 const GRAND_HALL = {

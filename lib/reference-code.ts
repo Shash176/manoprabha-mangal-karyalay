@@ -5,5 +5,5 @@ export function generateReferenceCode(): string {
   for (let i = 0; i < 6; i++) {
     code += ALPHABET[Math.floor(Math.random() * ALPHABET.length)];
   }
-  return `SMH-${code}`;
+  return `MPMK-${code}`;
 }

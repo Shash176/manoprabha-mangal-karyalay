@@ -2,12 +2,12 @@
 // Edit this file to re-brand the site for a different venue.
 
 export const venue = {
-  name: "Shubh Mangal Convention Hall",
+  name: "Manoprabha Mangal Karyalay",
   tagline: "Where your celebration finds its perfect stage",
   address: "Plot 14, Ring Road, Near City Circle, Nagpur, Maharashtra 440010",
   phone: "+91 98765 43210",
   whatsapp: "919876543210", // digits only, for wa.me links
-  email: "info@shubhmangalhall.example",
+  email: "info@manoprabhamangalkaryalay.example",
   mapsEmbedUrl:
     "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3722.248!2d79.0882!3d21.1458!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2zMjHCsDA4JzQ0LjkiTiA3OcKwMDUnMTcuNSJF!5e0!3m2!1sen!2sin!4v1700000000000",
   openingHours: "Open daily, 8:00 AM – 11:00 PM",
